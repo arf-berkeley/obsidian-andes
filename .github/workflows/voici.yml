@@ -59,5 +59,3 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
-        
-        voici build --contents ../notebooks --output-dir ../_output --XeusAddon.environment_file="$PWD/environment.yml"
