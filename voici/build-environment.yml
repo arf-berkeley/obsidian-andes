@@ -1,0 +1,13 @@
+name: voici-build
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - voici
+  - jupyterlite-xeus
+  # Front-end extensions. These must be in the BUILD env so the static site
+  # can render widgets. If they're missing, you get "No such comm registered".
+  - jupyterlab_widgets>=3,<4
+  - anywidget
+  - plotly>=6
