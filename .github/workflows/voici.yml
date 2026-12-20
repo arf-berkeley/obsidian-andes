@@ -32,6 +32,22 @@ jobs:
       - name: Build Voici site
         run: voici build --contents content --output-dir dist
 
+      - name: Open the notebook directly
+        run: |
+          cat > dist/index.html <<'EOF'
+          <!DOCTYPE html>
+          <html>
+          <head>
+            <meta charset="utf-8">
+            <meta http-equiv="refresh" content="0; url=voici/render/obsidian_geochem.html">
+            <title>Andean Obsidian Geochemical Sourcing</title>
+          </head>
+          <body>
+            <p>Loading… <a href="voici/render/obsidian_geochem.html">Open the app</a> if it doesn't start.</p>
+          </body>
+          </html>
+          EOF
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: voici/dist
