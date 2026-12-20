@@ -8,5 +8,5 @@ dependencies:
   - pandas
   - matplotlib
   - plotly
-  - ipywidgets
+  - ipywidgets=8.1
   - anywidget

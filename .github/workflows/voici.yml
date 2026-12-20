@@ -29,6 +29,21 @@ jobs:
           environment-file: voici/build-environment.yml
           cache-environment: true
 
+      - name: Use the xpython kernel
+        run: |
+          python - <<'EOF'
+          import json, pathlib
+          for p in pathlib.Path("content").glob("*.ipynb"):
+              nb = json.loads(p.read_text(encoding="utf-8"))
+              nb["metadata"]["kernelspec"] = {
+                  "name": "xpython",
+                  "display_name": "Python 3.13 (XPython)",
+                  "language": "python",
+              }
+              p.write_text(json.dumps(nb, indent=1, ensure_ascii=False), encoding="utf-8")
+              print("Set xpython kernel for", p)
+          EOF
+
       - name: Build Voici site
         run: voici build --contents content --output-dir dist
 
