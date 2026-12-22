@@ -47,6 +47,11 @@ jobs:
       - name: Build Voici site
         run: voici build --contents content --output-dir dist
 
+      - name: Show versions
+        run: |
+          micromamba list | grep -Ei "voici|jupyterlite|xeus|widgets|comm|plotly|anywidget" || true
+          find dist -iname '*empack_env_meta*.json' -exec python -c "import json,sys; d=json.load(open(sys.argv[1])); [print('KERNEL', p['name'], p['version']) for p in d.get('packages', []) if any(k in p['name'] for k in ('xeus','widget','comm','plotly','anywidget','ipykernel'))]" {} \;
+
       - name: Open the notebook directly
         run: |
           cat > dist/index.html <<'EOF'
