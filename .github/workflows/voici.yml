@@ -47,6 +47,8 @@ jobs:
       - name: Build Voici site
         run: voici build --contents content --output-dir dist
 
+      - name: Build JupyterLite comparison site
+        run: jupyter lite build --contents content --output-dir dist/lite
       - name: Show versions
         run: |
           micromamba list | grep -Ei "voici|jupyterlite|xeus|widgets|comm|plotly|anywidget" || true
