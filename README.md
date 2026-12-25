@@ -1,6 +1,6 @@
 # Andean Obsidian Geochemical Sourcing Notebook
 
-[![Voila](https://img.shields.io/badge/launch-Voila-blue.svg)](https://mybinder.org/v2/gh/arf-berkeley/obsidian-andes/HEAD?urlpath=voila%2Frender%2Fnotebooks%2Fobsidian_geochem.ipynb)
+[![Voici](https://img.shields.io/badge/launch-Voici-blue.svg)](https://arf-berkeley.github.io/obsidian-andes/)
 [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/arf-berkeley/obsidian-andes/HEAD?urlpath=%2Fdoc%2Ftree%2Fnotebooks%2Fobsidian_geochem.ipynb)
 
 This is an interactive tool for **visually sourcing obsidian artifacts from the Andes** using XRF (X-ray fluorescence) geochemical data. You upload your elemental concentration data, and the notebook compares it against a table of chemistry from known Andean obsidian sources to help you identify where your artifacts came from. Ellipses show 90% Confidence Level.
@@ -13,17 +13,17 @@ This is an interactive tool for **visually sourcing obsidian artifacts from the 
 
 Click one of the buttons below to launch the tool directly in your browser:
 
-- **[Launch the Voila App](https://mybinder.org/v2/gh/arf-berkeley/obsidian-andes/HEAD?urlpath=voila%2Frender%2Fnotebooks%2Fobsidian_geochem.ipynb)** — Opens a clean, app-like interface. Best for most users. Just wait for it to load (this can take a minute or two the first time), then follow the on-screen instructions.
+- **[Launch the Voici App](https://arf-berkeley.github.io/obsidian-andes/)** — Opens the app in your browser without installing software. Allow time for the browser environment to load.
 
 - **[Launch in JupyterLab](https://mybinder.org/v2/gh/arf-berkeley/obsidian-andes/HEAD?urlpath=%2Fdoc%2Ftree%2Fnotebooks%2Fobsidian_geochem.ipynb)** — Opens the full notebook environment if you want to see or modify the underlying code.
 
-> **Tip:** Binder is a free cloud service, so it may take 1–2 minutes to start up. Be patient — once it loads, everything runs interactively.
+> **Tip:** The JupyterLab option uses Binder, which may take 1–2 minutes to start.
 
 ---
 
 ## What you'll need
 
-- **Your data** in a CSV (spreadsheet) file with PPM elemental concentrations from XRF analysis. The notebook will walk you through uploading it. [Use this repo to convert a Bruker results.csv to PPM](https://github.com/arf-berkeley/bruker-xrf-ppm-plot/tree/main) 
+- **Your data** in a CSV (spreadsheet) file with ppm elemental concentrations from XRF analysis. [Use this repo to convert a Bruker results.csv to ppm](https://github.com/arf-berkeley/bruker-xrf-ppm-plot/tree/main).
 
 - **Source Data** in a CSV (spreadsheet) file with elemental concentrations from Andean obsidian sources preferably from a calibrated XRF intrument. 
 
@@ -32,11 +32,13 @@ Click one of the buttons below to launch the tool directly in your browser:
 ---
 ## How to use
 
-- Select sources within the larger region of your study area.
+- In the Voici app, upload each table as CSV, TSV, or TXT using **Browse...** and **Load**, then click **Load & Continue**. Excel files must first be saved as CSV.
 
-- Use buttons turn on / off sample labels or show the points used to create the 1-SD source ellipses.
+- Lasso-select sources within your study area on the map and click **Get Selection**.
 
-- Use the Camera icon in the plot views to export Scalable Vector Graphics (SVG). These can be converted to PDF or modified in an illustration software.
+- Use the buttons to toggle sample labels and the points used to create the 90% confidence ellipses. Biplot axes are labeled in ppm.
+
+- Use **Export PDF** for a vector PDF or the camera icon for a PNG.
  
 ---
 
@@ -76,6 +78,8 @@ jupyter lab
 ---
 
 ## For collaborators and archival use
+
+- The Voici site is built and deployed automatically on pushes to `voici-spike`; the workflow can also be run manually.
 
 If you're publishing results generated with this tool, citing it, or depositing data to a repository like Zenodo, here are some best practices:
 
